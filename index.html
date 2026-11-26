@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HERO WATER — 7 шаттай RO ус цэвэршүүлэгч</title>
+  <meta name="description" content="HERO WATER — 7 шаттай урвуу осмос (RO) ус цэвэршүүлэгч. Хүүгүй хуваан төлөлт (лизинг). Утас: 8505 0628.">
+  <meta name="theme-color" content="#1E6FD9">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="mn_MN">
+  <meta property="og:site_name" content="HERO WATER">
+  <meta property="og:title" content="HERO WATER — Цэвэр ус. Ухаалаг гэр.">
+  <meta property="og:description" content="7 шаттай урвуу осмос (RO) ус цэвэршүүлэгч. Хүүгүй хуваан төлөлт (лизинг). Утас: 8505 0628.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E6FD9'/%3E%3Cpath d='M32 11c8 10 14 18 14 26a14 14 0 0 1-28 0c0-8 6-16 14-26z' fill='%23fff'/%3E%3Cpath d='M25 38a7 7 0 0 0 7 7' fill='none' stroke='%2338BDF8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@300;600;700&display=swap">
+  <link rel="stylesheet" href="./css/style.css">
+
+  <!-- Decide the mode before first paint: moving 3D valley, still 3D views (reduced motion) or no WebGL at all. -->
+  <script>
+    (function () {
+      var d = document.documentElement, q = new URLSearchParams(location.search), ok = false;
+      var reduce = q.get('motion') === 'reduce' ||
+        (q.get('motion') !== 'full' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      try {
+        if (!q.has('static')) {
+          var c = document.createElement('canvas');
+          var gl = c.getContext('webgl2', { failIfMajorPerformanceCaveat: !q.has('force3d') });
+          ok = !!gl;
+          if (gl) { var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); }
+        }
+      } catch (e) { ok = false; }
+      d.classList.add('js', ok ? (reduce ? 'is-3d-still' : 'is-3d') : 'no-webgl');
+    })();
+  </script>
+
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.min.js" } }
+  </script>
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Гол агуулга руу очих</a>
+
+  <!-- The valley. Decorative: every fact on this page is in the HTML below. -->
+  <div class="scene" aria-hidden="true">
+    <!-- Still landscape: shown at once, and kept when WebGL is not available. -->
+    <svg class="scene__still" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <linearGradient id="sv-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3f86d8"/><stop offset=".55" stop-color="#8fc4ee"/><stop offset="1" stop-color="#dcedf8"/>
+        </linearGradient>
+        <radialGradient id="sv-sun" cx="0.2" cy="0.14" r="0.5">
+          <stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".12" stop-color="#fff6dc" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="sv-floor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#86bd62"/><stop offset=".5" stop-color="#5fa548"/><stop offset="1" stop-color="#3f8a36"/>
+        </linearGradient>
+        <linearGradient id="sv-river" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d4eefa"/><stop offset=".35" stop-color="#7cc8ec"/><stop offset="1" stop-color="#2f8fd2"/>
+        </linearGradient>
+        <linearGradient id="sv-haze" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#dcedf8" stop-opacity="0"/><stop offset="1" stop-color="#dcedf8" stop-opacity=".75"/>
+        </linearGradient>
+        <filter id="sv-soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+      </defs>
+      <rect width="1600" height="900" fill="url(#sv-sky)"/>
+      <rect width="1600" height="900" fill="url(#sv-sun)"/>
+      <g fill="#fff" opacity=".8" filter="url(#sv-soft)">
+        <ellipse cx="1090" cy="120" rx="210" ry="30"/><ellipse cx="1240" cy="150" rx="150" ry="24"/>
+        <ellipse cx="620" cy="210" rx="170" ry="22"/><ellipse cx="1430" cy="250" rx="130" ry="18"/>
+      </g>
+      <path fill="#a3c3d8" d="M0 400C120 330 220 360 330 340s190-60 310-10 220 50 340-10 240-20 360 30 180-20 260 10v180H0z"/>
+      <path fill="#86b49b" d="M0 440c140-60 260-20 400-40s240-40 360 20 250 20 370-30 270 20 470-10v180H0z"/>
+      <rect y="330" width="1600" height="200" fill="url(#sv-haze)"/>
+      <path fill="#6fa86a" d="M0 500c90-50 200-70 320-30s170 10 300-20 190 40 330 10 200-40 320-10 230-30 330-10v130H0z"/>
+      <path fill="#5f9d57" d="M0 540c180-70 330-60 520-18 80 16 130 20 200 12 120-14 190-52 330-58 170-8 330 30 550 64v60H0z"/>
+      <g fill="#3f7d45">
+        <path d="M70 506l16-52 16 52zM108 500l18-60 18 60zM150 508l15-50 15 50zM192 498l19-64 19 64zM238 510l15-48 15 48zM282 504l17-56 17 56zM330 514l14-44 14 44zM386 520l13-40 13 40z"/>
+        <path d="M1300 512l15-48 15 48zM1340 506l17-56 17 56zM1384 514l14-46 14 46zM1428 508l16-52 16 52zM1474 516l14-44 14 44zM1520 510l16-50 16 50z"/>
+      </g>
+      <path fill="url(#sv-floor)" d="M0 560c260-36 480-40 800-30s560 6 800 30v340H0z"/>
+      <path fill="url(#sv-river)" d="M786 532c-30 26-80 40-70 70 12 34 150 40 160 96 8 46-170 70-250 202h560c-60-110-150-150-170-208-18-52-104-70-150-104-26-20-30-40-44-56z"/>
+      <g fill="none" stroke="#fff" stroke-linecap="round" opacity=".55">
+        <path stroke-width="3" d="M770 596c40 10 70 8 96 16"/><path stroke-width="4" d="M760 716c60-12 120-8 180 6"/>
+        <path stroke-width="5" d="M700 800c90-16 190-12 280 8"/><path stroke-width="3" d="M836 660c30 6 50 6 70 14"/>
+      </g>
+      <g fill="#fff" opacity=".8"><rect x="745" y="630" width="110" height="7" rx="3.5"/><rect x="716" y="748" width="210" height="9" rx="4.5"/></g>
+      <g fill="none" stroke="#2f7a2f" stroke-width="5" stroke-linecap="round" opacity=".8">
+        <path d="M40 900c4-40 10-60 22-84M70 900c0-34 8-58 4-88M104 900c6-30 16-50 30-66M150 900c0-28 4-46 -4-70M1460 900c4-40 12-62 26-84M1500 900c0-30 6-52 2-80M1540 900c6-30 16-50 28-64M1580 900c0-26 4-44 -2-64"/>
+      </g>
+    </svg>
+    <canvas class="scene__gl" id="scene3d"></canvas>
+    <div class="scene__veil" id="veil"></div>
+  </div>
+
+  <header class="hdr">
+    <a class="hdr__brand" href="#top" aria-label="HERO WATER — хуудасны эхлэл">HERO WATER</a>
+    <nav class="hdr__nav" aria-label="Хуудасны хэсгүүд">
+      <a href="#shat">7 шат</a>
+      <a href="#membran">RO мембран</a>
+      <a href="#buteegdehuun">Бүтээгдэхүүн</a>
+      <a href="#lizing">Хүүгүй хуваан төлөлт (лизинг)</a>
+      <a href="#uilchilgee">Үйлчилгээ</a>
+      <a href="#holboo">Холбоо барих</a>
+    </nav>
+    <a class="hdr__tel" href="tel:+97685050628" aria-label="Утсаар залгах: 8505 0628">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.9l1.4 4.1-2 1.5a12.6 12.6 0 0 0 6 6l1.5-2 4.1 1.4v2.9a2 2 0 0 1-2.2 2A16.9 16.9 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>8505 0628</span>
+    </a>
+  </header>
+
+  <main id="main">
+
+    <!-- 1 · Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__card panel">
+        <p class="wordmark">HERO WATER</p>
+        <h1 id="hero-title"><strong>Цэвэр ус.</strong> <span>Ухаалаг гэр.</span></h1>
+        <p class="hero__sub">7 шаттай урвуу осмос (RO) ус цэвэршүүлэгч</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="tel:+97685050628" aria-label="Утсаар залгах: 8505 0628">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.9l1.4 4.1-2 1.5a12.6 12.6 0 0 0 6 6l1.5-2 4.1 1.4v2.9a2 2 0 0 1-2.2 2A16.9 16.9 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span>8505 0628</span>
+          </a>
+          <a class="btn btn--ghost" href="#shat">Хэрхэн ажилладаг вэ</a>
+        </div>
+      </div>
+      <p class="hero__hint" aria-hidden="true"><span class="hero__hint-ico"></span>Доош гүйлгэнэ үү</p>
+    </section>
+
+    <!-- 2 · Seven stages: the camera passes seven cascades, the list follows it -->
+    <section class="pin pin--stages" id="shat" aria-labelledby="stages-title">
+      <div class="pin__inner">
+        <div class="stagebox panel">
+          <p class="kicker">Хэрхэн ажилладаг вэ</p>
+          <h2 id="stages-title">Ус 7 шатаар цэвэршинэ</h2>
+          <ol class="stages" id="stage-list">
+            <li><button type="button" class="stage" data-stage="1"><span class="stage__no">№1</span><span class="stage__name">5 микроны шүүлтүүр</span><span class="stage__life">12 сар тутам солино</span></button></li>
+            <li><button type="button" class="stage" data-stage="2"><span class="stage__no">№2</span><span class="stage__name">Нүүрсэн шүүлтүүр</span><span class="stage__life">12 сар тутам солино</span></button></li>
+            <li><button type="button" class="stage" data-stage="3"><span class="stage__no">№3</span><span class="stage__name">Нүүрсэн шүүлтүүр</span><span class="stage__life">12 сар тутам солино</span></button></li>
+            <li><button type="button" class="stage" data-stage="4"><span class="stage__no">№4</span><span class="stage__name">RO мембран (0.0001 микрон)</span><span class="stage__life">3–4 жилд нэг удаа солино</span></button></li>
+            <li><button type="button" class="stage" data-stage="5"><span class="stage__no">№5</span><span class="stage__name">Цайр (Zinc) шүүлтүүр</span><span class="stage__life">24 сар тутам солино</span></button></li>
+            <li><button type="button" class="stage" data-stage="6"><span class="stage__no">№6</span><span class="stage__name">Эрдэс (Mineral) шүүлтүүр</span><span class="stage__life">24 сар тутам солино</span></button></li>
+            <li><button type="button" class="stage" data-stage="7"><span class="stage__no">№7</span><span class="stage__name">Alkaline шүүлтүүр</span><span class="stage__life">24 сар тутам солино</span></button></li>
+          </ol>
+        </div>
+
+        <!-- Still figure for the pages that have no moving valley (no WebGL, no JavaScript). -->
+        <figure class="diagram diagram--steps panel">
+          <svg viewBox="0 0 420 300" role="img" aria-labelledby="dg-title">
+            <title id="dg-title">Горхи долоон шатаар уруудаж байгаа бүдүүвч: зүүн дээд талд №1, баруун доод талд №7</title>
+            <path class="dg-water" d="M0 44h56v34h52v34h52v34h52v34h52v34h52v34h104v52H0z"/>
+            <path class="dg-line" d="M0 44h56v34h52v34h52v34h52v34h52v34h52v34h104"/>
+            <g class="dg-st" data-stage="1"><circle cx="56" cy="30" r="15"/><text x="56" y="31">1</text></g>
+            <g class="dg-st" data-stage="2"><circle cx="108" cy="64" r="15"/><text x="108" y="65">2</text></g>
+            <g class="dg-st" data-stage="3"><circle cx="160" cy="98" r="15"/><text x="160" y="99">3</text></g>
+            <g class="dg-st" data-stage="4"><circle cx="212" cy="132" r="15"/><text x="212" y="133">4</text></g>
+            <g class="dg-st" data-stage="5"><circle cx="264" cy="166" r="15"/><text x="264" y="167">5</text></g>
+            <g class="dg-st" data-stage="6"><circle cx="316" cy="200" r="15"/><text x="316" y="201">6</text></g>
+            <g class="dg-st" data-stage="7"><circle cx="368" cy="234" r="15"/><text x="368" y="235">7</text></g>
+          </svg>
+          <figcaption>Усны зам: №1 → №7</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3 · RO membrane -->
+    <section class="pin pin--membrane" id="membran" aria-labelledby="mem-title">
+      <div class="pin__inner">
+        <div class="mem panel">
+          <p class="kicker">№4 шат</p>
+          <h2 id="mem-title">RO мембран</h2>
+          <p>RO мембран 0.0001 микрон нүхтэй — ууссан давс, хүнд металл, бактерийг ихээхэн хэмжээгээр бууруулна.</p>
+          <p>Шүүлтүүрийг хуваарийн дагуу сольж байвал үр дүн нь хадгалагдана — бид солих хугацааг нь сануулж, очиж сольж өгнө.</p>
+          <ul class="legend" aria-label="Зургийн тайлбар">
+            <li><span class="dot dot--held" aria-hidden="true"></span>Мембранд тогтох хэсгүүд</li>
+            <li><span class="dot dot--pass" aria-hidden="true"></span>Нэвтэрч гарах ус</li>
+          </ul>
+        </div>
+
+        <figure class="diagram diagram--mem panel">
+          <svg viewBox="0 0 320 200" role="img" aria-labelledby="mg-title">
+            <title id="mg-title">RO мембраны бүдүүвч: саарал хэсгүүд мембраны нэг талд тогтож, жижиг цэнхэр хэсгүүд нэвтэрч гарна</title>
+            <rect class="mg-sheet" x="156" y="14" width="8" height="172" rx="4"/>
+            <g class="mg-held">
+              <circle cx="141" cy="38" r="8"/><circle cx="136" cy="66" r="10"/><circle cx="143" cy="94" r="7"/>
+              <circle cx="134" cy="120" r="9"/><circle cx="142" cy="148" r="8"/><circle cx="118" cy="50" r="7"/>
+              <circle cx="112" cy="98" r="9"/><circle cx="116" cy="140" r="7"/><circle cx="84" cy="74" r="8"/>
+              <circle cx="70" cy="124" r="7"/><circle cx="46" cy="52" r="8"/><circle cx="36" cy="104" r="7"/>
+            </g>
+            <g class="mg-pass">
+              <circle cx="24" cy="30" r="3"/><circle cx="60" cy="96" r="3"/><circle cx="96" cy="26" r="3"/>
+              <circle cx="100" cy="166" r="3"/><circle cx="52" cy="156" r="3"/><circle cx="126" cy="78" r="3"/>
+              <circle cx="182" cy="34" r="3.5"/><circle cx="204" cy="70" r="3.5"/><circle cx="188" cy="110" r="3.5"/>
+              <circle cx="214" cy="146" r="3.5"/><circle cx="236" cy="44" r="3.5"/><circle cx="246" cy="98" r="3.5"/>
+              <circle cx="262" cy="160" r="3.5"/><circle cx="276" cy="64" r="3.5"/><circle cx="292" cy="122" r="3.5"/>
+              <circle cx="300" cy="30" r="3.5"/>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4 · Products -->
+    <section class="sec sec--products" id="buteegdehuun" aria-labelledby="prod-title">
+      <div class="sec__inner">
+        <div class="sheet panel">
+        <header class="sec__head">
+          <p class="kicker">HERO WATER</p>
+          <h2 id="prod-title">Бүтээгдэхүүн</h2>
+        </header>
+        <div class="cards">
+          <article class="card" aria-labelledby="p-ro">
+            <svg class="card__ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6c7 8.6 12 15 12 21.5a12 12 0 0 1-24 0C12 21 17 14.6 24 6z"/><path d="M18.5 28.500a5.5 5.5 0 0 0 5.5 5.5"/></svg>
+            <h3 id="p-ro">RO Alkaline</h3>
+            <p class="card__price">2,650,000₮</p>
+            <p class="card__desc">7 шаттай урвуу осмос, эрдэс нөхөх шаттай</p>
+            <a class="btn btn--ghost btn--sm" href="#lizing" data-pick="ro">Хүүгүй хуваан төлөлт (лизинг) харах</a>
+          </article>
+          <article class="card" aria-labelledby="p-nobona">
+            <svg class="card__ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 5c6 7.4 10 12.8 10 18.300a10 10 0 0 1-20 0C14 17.8 18 12.4 24 5z"/><path d="M8 39c3.2-2.4 6.4-2.4 9.6 0s6.4 2.4 9.6 0 6.4-2.4 9.6 0 3.2 1.6 3.2 1.6"/></svg>
+            <h3 id="p-nobona">NOBONA 800G</h3>
+            <p class="card__price">3,650,000₮</p>
+            <p class="card__desc">800G хүчин чадалтай ус цэвэршүүлэгч</p>
+            <a class="btn btn--ghost btn--sm" href="#lizing" data-pick="nobona">Хүүгүй хуваан төлөлт (лизинг) харах</a>
+          </article>
+        </div>
+        <p class="also">Мөн: ухаалаг цоож · биде · халуун хүйтэн ус гаргагч · шүүлтүүртэй шүршүүр</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · Interest-free instalments -->
+    <section class="sec sec--lease" id="lizing" aria-labelledby="lease-title">
+      <div class="sec__inner">
+        <div class="lease sheet panel">
+          <p class="kicker">Төлбөрийн нөхцөл</p>
+          <h2 id="lease-title">Хүүгүй хуваан төлөлт (лизинг)</h2>
+
+          <!-- These lists are the single source of truth. js/ui/plans.js reads them and builds the picker. -->
+          <div class="plans" id="lease" data-plans>
+            <section class="plans__product" data-product="ro" data-name="RO Alkaline" data-price="2650000">
+              <h3>RO Alkaline — 2,650,000₮</h3>
+              <ul>
+                <li data-down="650000" data-months="10" data-monthly="200000">Урьдчилгаа 650,000₮ + 10 сар × 200,000₮ = нийт 2,650,000₮</li>
+                <li data-down="650000" data-months="8" data-monthly="250000">Урьдчилгаа 650,000₮ + 8 сар × 250,000₮ = нийт 2,650,000₮</li>
+                <li data-down="900000" data-months="5" data-monthly="350000">Урьдчилгаа 900,000₮ + 5 сар × 350,000₮ = нийт 2,650,000₮</li>
+                <li data-down="650000" data-months="5" data-monthly="400000">Урьдчилгаа 650,000₮ + 5 сар × 400,000₮ = нийт 2,650,000₮</li>
+                <li data-down="1150000" data-months="3" data-monthly="500000">Урьдчилгаа 1,150,000₮ + 3 сар × 500,000₮ = нийт 2,650,000₮</li>
+              </ul>
+            </section>
+            <section class="plans__product" data-product="nobona" data-name="NOBONA 800G" data-price="3650000">
+              <h3>NOBONA 800G — 3,650,000₮</h3>
+              <ul>
+                <li data-down="900000" data-months="10" data-monthly="275000">Урьдчилгаа 900,000₮ + 10 сар × 275,000₮ = нийт 3,650,000₮</li>
+                <li data-down="1150000" data-months="10" data-monthly="250000">Урьдчилгаа 1,150,000₮ + 10 сар × 250,000₮ = нийт 3,650,000₮</li>
+                <li data-down="1150000" data-months="5" data-monthly="500000">Урьдчилгаа 1,150,000₮ + 5 сар × 500,000₮ = нийт 3,650,000₮</li>
+                <li data-down="1000000" data-months="4" data-monthly="662500">Урьдчилгаа 1,000,000₮ + 4 сар × 662,500₮ = нийт 3,650,000₮</li>
+              </ul>
+            </section>
+          </div>
+
+          <ul class="notes">
+            <li>Нийт үнэ бэлэн үнэтэй ижил.</li>
+            <li>Урьдчилгаа төлсөн өдөр суурилуулж өгнө.</li>
+            <li>Менежер таны боломжид тохирох хувилбарыг гаргаж өгнө: <a href="tel:+97685050628">8505 0628</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · Service -->
+    <section class="sec sec--service" id="uilchilgee" aria-labelledby="svc-title">
+      <div class="sec__inner">
+        <div class="sheet panel">
+        <header class="sec__head">
+          <p class="kicker">ЗОЧИН БЭЭС ХХК</p>
+          <h2 id="svc-title">Үйлчилгээ</h2>
+        </header>
+        <ul class="facts">
+          <li class="fact">
+            <svg class="fact__ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/></svg>
+            <p class="fact__text">10 жил ус цэвэршүүлэгчийн борлуулалт, сервис</p>
+          </li>
+          <li class="fact">
+            <svg class="fact__ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 43s13-11.5 13-22a13 13 0 0 0-26 0c0 10.5 13 22 13 22z"/><circle cx="24" cy="21" r="5"/></svg>
+            <p class="fact__text">21 аймагт айл, байгууллагад суурилуулж, шүүлтүүрийг хуваарийн дагуу сольж өгдөг</p>
+          </li>
+          <li class="fact">
+            <svg class="fact__ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M4 13h24v20H4zM28 20h8l8 7v6H28z"/><circle cx="13" cy="35" r="4"/><circle cx="35" cy="35" r="4"/></svg>
+            <p class="fact__text">Улаанбаатарт 24 цагийн дотор үнэгүй хүргэж, суурилуулна</p>
+          </li>
+          <li class="fact">
+            <svg class="fact__ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 5l15 6v11c0 10-6.5 17.5-15 21-8.5-3.5-15-11-15-21V11z"/><path d="M17 24l5 5 9-10"/></svg>
+            <p class="fact__text">1 жилийн баталгаа, 10 жилийн сервис үйлчилгээ</p>
+          </li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7 · Contact / footer -->
+  <footer class="ftr" id="holboo" aria-labelledby="ftr-title">
+    <div class="sec__inner">
+      <div class="ftr__box">
+        <p class="wordmark wordmark--lg">HERO WATER</p>
+        <h2 id="ftr-title">Холбоо барих</h2>
+        <p class="ftr__tel">Утас: <a href="tel:+97685050628">8505 0628</a></p>
+        <ul class="ftr__links">
+          <li>Facebook: <a href="https://www.facebook.com/profile.php?id=61559904441341" rel="noopener noreferrer">facebook.com/profile.php?id=61559904441341</a></li>
+          <li>Сайт: <a href="https://herowater.mn" rel="noopener noreferrer">herowater.mn</a></li>
+        </ul>
+        <p class="ftr__legal">ЗОЧИН БЭЭС ХХК — HERO WATER-ийн албан ёсны борлуулагч</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- №1…№7 markers that follow the cascades (filled in by js/scene/journey.js). The list above is the accessible control. -->
+  <div class="marks" id="marks" aria-hidden="true"></div>
+
+  <noscript>
+    <style>.scene__gl, .marks, .hero__hint { display: none !important; }</style>
+  </noscript>
+</body>
+</html>
