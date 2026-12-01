@@ -3,6 +3,7 @@
 // and, when WebGL is available, the living valley behind the page.
 import { initStages } from './ui/stages.js';
 import { initPlans } from './ui/plans.js';
+import { initAmbience } from './audio/ambience.js';
 
 const root = document.documentElement;
 const stages = initStages();
@@ -21,7 +22,16 @@ if (links.length && 'IntersectionObserver' in window) {
   for (const id of byId.keys()) { const el = document.getElementById(id); if (el) io.observe(el); }
 }
 
+// the sound of the valley follows the journey and the breeze when there is a valley; otherwise it simply plays
+let valley = null;
+const ambience = initAmbience({
+  button: document.getElementById('sound'),
+  state: () => (valley ? { place: valley.journey.place, wind: valley.wind } : { place: -1, wind: 0.8 }),
+});
+if (new URLSearchParams(location.search).has('debug')) window.__sound = ambience;   // ?debug — a handle for checks
+
 function noValley(err) {
+  valley = null;
   if (err) console.warn('[valley] 3D scene is off:', err);
   root.classList.remove('is-3d', 'is-3d-still', 'is-ready', 'is-live');
   root.classList.add('no-webgl');
@@ -37,5 +47,6 @@ if (mode !== 'none') {
       mode, stages,
       onLost: noValley,
     }))
+    .then((api) => { valley = api; })
     .catch(noValley);
 }

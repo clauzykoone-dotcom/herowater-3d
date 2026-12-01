@@ -135,11 +135,59 @@ function makeCells(size, aniso) {
   return dataTexture(data, size, aniso);
 }
 
+// A spray of small leaves on a clear ground: one card of foliage.
+// R = how light the leaf is, A = where there is a leaf. Four different sprays share the picture (2 × 2).
+function makeLeaves(size, aniso) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  const rnd = rng(909);
+  const half = size / 2;
+  for (let q = 0; q < 4; q++) {
+    const ox = (q % 2) * half, oy = Math.floor(q / 2) * half;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(ox, oy, half, half); ctx.clip();
+    const n = 52 + q * 6;
+    for (let i = 0; i < n; i++) {
+      // denser in the middle, loose towards the rim; a few twigs reach out
+      const a = rnd() * Math.PI * 2, r = Math.pow(rnd(), 0.62) * 0.35;
+      const x = ox + (0.5 + Math.cos(a) * r) * half, y = oy + (0.5 + Math.sin(a) * r * (0.82 + 0.3 * (q % 2))) * half;
+      const len = (0.060 + rnd() * 0.060) * half, wid = len * (0.40 + rnd() * 0.22);
+      const tone = 105 + Math.floor(rnd() * 150);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rnd() * Math.PI * 2);
+      ctx.fillStyle = `rgb(${tone},${tone},${tone})`;
+      ctx.beginPath();
+      ctx.moveTo(-len, 0);
+      ctx.quadraticCurveTo(-len * 0.1, -wid * 1.25, len, 0);
+      ctx.quadraticCurveTo(-len * 0.1, wid * 1.25, -len, 0);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  // keep the tone where there is no leaf, so the edges of the leaves do not darken when the picture is scaled
+  const img = ctx.getImageData(0, 0, size, size).data;
+  const data = new Uint8Array(size * size * 4);
+  for (let i = 0; i < size * size; i++) {
+    const al = img[i * 4 + 3];
+    data[i * 4] = al > 8 ? img[i * 4] : 170;
+    data[i * 4 + 1] = data[i * 4];
+    data[i * 4 + 2] = data[i * 4];
+    data[i * 4 + 3] = al;
+  }
+  const t = dataTexture(data, size, aniso);
+  t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  return t;
+}
+
 export function makeTextures(renderer) {
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   return {
     noise: makeNoise(256, aniso),
     ripples: makeRipples(256, aniso),
     cells: makeCells(256, aniso),
+    leaves: makeLeaves(256, aniso),
   };
 }

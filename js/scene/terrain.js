@@ -1,7 +1,7 @@
 // The land: one height-field mesh from the pool to the mountains.
 // The grid follows the stream (columns bend with its centre line) and is fine near the water, coarse far away.
 import * as THREE from 'three';
-import { COMMON, BED, TAIL } from './atmosphere.js';
+import { COMMON, BED, MEADOW, TAIL } from './atmosphere.js';
 import { cx, height, level, shoreDist, ledge, forestMask, clamp, smoothstep } from './world.js';
 
 // offsets across the valley, measured from the stream
@@ -103,6 +103,7 @@ export function makeTerrain(U, q) {
     fragmentShader: /* glsl */`
       ${COMMON}
       ${BED}
+      ${MEADOW}
       varying vec3 vWorld; varying vec3 vNormal; varying vec4 vInfo;
       void main() {
         if (vWorld.y < uClipY) discard;
@@ -118,11 +119,17 @@ export function makeTerrain(U, q) {
         float fade = 1.0 - smoothstep(50.0, 240.0, dist);
         vec3 N = normalize(Ng + (vec3(nC.r - 0.5, 0.0, nC.g - 0.5) * 0.34 + vec3(nD.g - 0.5, 0.0, nD.b - 0.5) * 0.30) * fade);
 
-        // meadow: fresh green with lighter and sun-dried patches
-        vec3 grass = mix(vec3(0.060, 0.170, 0.028), vec3(0.135, 0.255, 0.040), smoothstep(0.30, 0.70, nB.r));
-        grass = mix(grass, vec3(0.215, 0.275, 0.065), smoothstep(0.52, 0.82, nA.g) * 0.55);
-        grass *= (0.82 + 0.36 * nC.b) * (0.90 + 0.20 * nD.a);
-        vec3 woods = vec3(0.026, 0.080, 0.030) * (0.8 + 0.4 * nC.r);
+        // meadow: the same living mix of greens as the blades that stand on it;
+        // far away the patches come from a broad, turned sample, so that no pattern repeats on the slopes
+        vec4 nF = texture2D(uNoise, vec2(p.x * 0.00083 - p.y * 0.00031, p.y * 0.00083 + p.x * 0.00031) + 0.21);
+        float farK = smoothstep(110.0, 420.0, dist);
+        float fresh = mix(nB.r, clamp(0.5 + (nF.g - 0.5) * 1.3 + (nA.r - 0.5) * 0.5, 0.0, 1.0), farK);
+        vec4 broad = mix(nA, vec4(nA.r, mix(nA.g, nF.r, 0.5), mix(nA.b, nF.b, 0.6), nA.a), farK);
+        vec3 grass = meadowColor(p, fresh, broad);
+        grass *= (0.80 + 0.40 * nC.b) * (0.88 + 0.24 * nD.a);
+        // here and there the earth shows between the tufts
+        grass = mix(grass, vec3(0.150, 0.118, 0.078), smoothstep(0.80, 0.96, nC.a) * 0.45 * (1.0 - smoothstep(30.0, 110.0, dist)));
+        vec3 woods = vec3(0.030, 0.070, 0.030) * (0.8 + 0.4 * nC.r);
         grass = mix(grass, woods, vInfo.w * 0.85);
 
         // rock: steep ground, the ledges of the cascades, high crests
@@ -147,10 +154,10 @@ export function makeTerrain(U, q) {
         float wrap = clamp((ndl + 0.22) / 1.22, 0.0, 1.0);
         float sh = treeShade(p) * cloudShade(p);
         vec3 lit = col * (uSunCol * wrap * sh + hemi(N) * (0.72 + 0.28 * sh));
-        // grass lights up a little when the sun stands behind it
+        // grass lights up when the low sun stands behind it
         vec3 V = normalize(cameraPosition - vWorld);
         float back = pow(max(dot(-V, uSunDir), 0.0), 3.0) * (1.0 - rockM) * (1.0 - shoreM);
-        lit += grass * uSunCol * back * 0.20 * sh;
+        lit += grass * vec3(1.15, 1.0, 0.55) * uSunCol * back * 0.30 * sh;
 
         gl_FragColor = vec4(applyFog(lit, vWorld), 1.0);
         ${TAIL}

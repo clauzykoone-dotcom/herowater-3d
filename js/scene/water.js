@@ -185,6 +185,10 @@ export function makeWater(U, renderer, q, reflectScale) {
         vec3 Ns = normalize(N + vec3(g.x, 0.0, g.y) * 0.30 * (1.0 - smoothstep(10.0, 140.0, dist)));
         float nh = max(dot(Ns, normalize(uSunDir + V)), 0.0);
         col += uSunCol * (pow(nh, 380.0) * 7.0 + pow(nh, 48.0) * 0.22) * shade;
+        // around the glitter the low sun scatters small sparks that come and go with the ripples
+        float tw = texture2D(uNoise, p * 4.3 + uTime * vec2(0.23, -0.19)).b * texture2D(uNoise, p * 1.37 - uTime * vec2(0.11, 0.07)).g;
+        float sparks = smoothstep(0.36, 0.54, tw) * pow(nh, 22.0) * (1.0 - smoothstep(25.0, 150.0, dist));
+        col += uSunCol * sparks * 1.5 * shade;
 
         // —— white water ——
         // falling water: long streaks carried down the face, glassy water between them

@@ -55,10 +55,10 @@
     <svg class="scene__still" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false">
       <defs>
         <linearGradient id="sv-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#3f86d8"/><stop offset=".55" stop-color="#8fc4ee"/><stop offset="1" stop-color="#dcedf8"/>
+          <stop offset="0" stop-color="#4a8ad6"/><stop offset=".55" stop-color="#a5cbec"/><stop offset="1" stop-color="#f4e6cf"/>
         </linearGradient>
         <radialGradient id="sv-sun" cx="0.2" cy="0.14" r="0.5">
-          <stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".12" stop-color="#fff6dc" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          <stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".12" stop-color="#ffefc8" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9c0" stop-opacity="0"/>
         </radialGradient>
         <linearGradient id="sv-floor" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#86bd62"/><stop offset=".5" stop-color="#5fa548"/><stop offset="1" stop-color="#3f8a36"/>
@@ -67,7 +67,7 @@
           <stop offset="0" stop-color="#d4eefa"/><stop offset=".35" stop-color="#7cc8ec"/><stop offset="1" stop-color="#2f8fd2"/>
         </linearGradient>
         <linearGradient id="sv-haze" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#dcedf8" stop-opacity="0"/><stop offset="1" stop-color="#dcedf8" stop-opacity=".75"/>
+          <stop offset="0" stop-color="#f6eedd" stop-opacity="0"/><stop offset="1" stop-color="#f6eedd" stop-opacity=".82"/>
         </linearGradient>
         <filter id="sv-soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
       </defs>
@@ -80,6 +80,10 @@
       <path fill="#a3c3d8" d="M0 400C120 330 220 360 330 340s190-60 310-10 220 50 340-10 240-20 360 30 180-20 260 10v180H0z"/>
       <path fill="#86b49b" d="M0 440c140-60 260-20 400-40s240-40 360 20 250 20 370-30 270 20 470-10v180H0z"/>
       <rect y="330" width="1600" height="200" fill="url(#sv-haze)"/>
+      <g fill="none" stroke="#3b4a5c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".7">
+        <path d="M700 196l9 5 9-5M724 186l9 5 9-5M748 198l9 5 9-5M676 208l9 5 9-5M772 210l9 5 9-5"/>
+        <path d="M1180 300l12 6 12-6"/>
+      </g>
       <path fill="#6fa86a" d="M0 500c90-50 200-70 320-30s170 10 300-20 190 40 330 10 200-40 320-10 230-30 330-10v130H0z"/>
       <path fill="#5f9d57" d="M0 540c180-70 330-60 520-18 80 16 130 20 200 12 120-14 190-52 330-58 170-8 330 30 550 64v60H0z"/>
       <g fill="#3f7d45">
@@ -111,6 +115,15 @@
       <a href="#uilchilgee">Үйлчилгээ</a>
       <a href="#holboo">Холбоо барих</a>
     </nav>
+    <!-- Sound of the valley (water, breeze, birds), made in the browser. Off until the visitor turns it on; shown by js/audio/ambience.js. -->
+    <button class="hdr__snd" id="sound" type="button" aria-pressed="false" aria-label="Байгалийн дууг асаах" title="Урсгал ус, салхи, шувууны дуу" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3.5 9.5h3.4L11.5 5.700v12.600L6.900 14.500H3.500z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path class="snd-wave" d="M14.800 9.300a3.800 3.800 0 0 1 0 5.400M17.300 6.800a7.300 7.300 0 0 1 0 10.400" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path class="snd-off" d="M15.200 9.700l4.600 4.600M19.800 9.700l-4.600 4.600" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="hdr__snd-txt">Дуу</span>
+    </button>
     <a class="hdr__tel" href="tel:+97685050628" aria-label="Утсаар залгах: 8505 0628">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.9l1.4 4.1-2 1.5a12.6 12.6 0 0 0 6 6l1.5-2 4.1 1.4v2.9a2 2 0 0 1-2.2 2A16.9 16.9 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
       <span>8505 0628</span>

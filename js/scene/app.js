@@ -9,13 +9,15 @@ import { makeRocks } from './rocks.js';
 import { makeTrees, makeShadowTexture } from './trees.js';
 import { makeGrass } from './grass.js';
 import { makeMembrane } from './membrane.js';
+import { makeLife } from './life.js';
+import { makeAir } from './air.js';
 import { makeJourney } from './journey.js';
 
 // how much of everything a device gets
 const QUALITY = {
-  high: { terrain: 1.0, grass: 1.0, grassFar: 95, trees: 1.0, shadow: 1024, reflect: 0.5, pixels: 2.4e6, dpr: 2 },
-  mid: { terrain: 0.72, grass: 0.5, grassFar: 80, trees: 0.7, shadow: 1024, reflect: 0.4, pixels: 1.7e6, dpr: 1.75 },
-  low: { terrain: 0.55, grass: 0.24, grassFar: 62, trees: 0.5, shadow: 512, reflect: 0, pixels: 1.1e6, dpr: 1.5 },
+  high: { terrain: 1.0, grass: 1.0, grassFar: 95, trees: 1.0, life: 1.0, air: 1.0, shadow: 1024, reflect: 0.5, pixels: 2.4e6, dpr: 2 },
+  mid: { terrain: 0.72, grass: 0.5, grassFar: 80, trees: 0.7, life: 0.7, air: 0.6, shadow: 1024, reflect: 0.4, pixels: 1.5e6, dpr: 1.75 },
+  low: { terrain: 0.55, grass: 0.24, grassFar: 62, trees: 0.5, life: 0.45, air: 0.35, shadow: 512, reflect: 0, pixels: 1.0e6, dpr: 1.5 },
 };
 
 function pickTier(params) {
@@ -27,6 +29,9 @@ function pickTier(params) {
   if (small || mem <= 4 || cores <= 4) return 'mid';
   return 'high';
 }
+
+// the breeze rises and falls: calm moments, then a gust that runs through the grass and the leaves
+export const breeze = (t) => Math.max(0.35, 0.80 + 0.30 * Math.sin(t * 0.113) + 0.20 * Math.sin(t * 0.049 + 1.7) + 0.10 * Math.sin(t * 0.37 + 0.4));
 
 // give the browser a breath between the building steps (a frame, or 60 ms when frames are not coming)
 const nextFrame = () => new Promise((r) => {
@@ -88,6 +93,11 @@ export async function start({ canvas, marks, veil, mode, stages, onLost }) {
   scene.add(grass.group);
   step('grass');
   await nextFrame();
+  const life = makeLife(U, { amount: Q.life, flowers: grass.flowers });
+  scene.add(life.group);
+  const air = makeAir(U, { amount: Q.air });
+  scene.add(air.group);
+  step('life');
   const water = makeWater(U, renderer, Q.terrain, Q.reflect);
   scene.add(water.lake, water.stream);
   camera.layers.enable(1);   // layer 1 = things the mirror image leaves out (water, grass)
@@ -131,8 +141,10 @@ export async function start({ canvas, marks, veil, mode, stages, onLost }) {
   // —— frame ——
   function render(dt) {
     U.uTime.value = time;
+    U.uWindAmt.value = breeze(time);
     journey.update(time, dt);
     membrane.update(time, journey.place, camera, renderer.domElement.height);
+    air.update(camera, renderer.domElement.height);
     grass.update(camera);
     water.renderMirror(scene, camera);
     renderer.render(scene, camera);
@@ -221,7 +233,11 @@ export async function start({ canvas, marks, veil, mode, stages, onLost }) {
   reveal();
   if (motion) { if (!document.hidden) run(); } else invalidate();
 
-  const api = { renderer, scene, camera, journey, U, Q, tier, gpu, bootMs, steps, terrain, water, grass, trees, rocks, frame: render, get scale() { return scale; } };
+  const api = {
+    renderer, scene, camera, journey, U, Q, tier, gpu, bootMs, steps, terrain, water, grass, trees, rocks, life, air, frame: render,
+    get scale() { return scale; },
+    get wind() { return U.uWindAmt.value; },   // the sound of the valley follows the same breeze
+  };
   if (params.has('debug')) {
     // ?debug — handles for looking at one place of the journey and for timing a frame
     api.go = (y, frames = 70) => {
@@ -230,6 +246,7 @@ export async function start({ canvas, marks, veil, mode, stages, onLost }) {
       for (let i = 0; i < frames; i++) render(0.1);
       return { y: Math.round(window.scrollY), place: Number(journey.place.toFixed(2)) };
     };
+    api.at = (t) => { time = t; render(0); return Number(time.toFixed(2)); };   // look at a given moment
     api.stage = (k) => {
       const el = document.getElementById('shat'), len = el.offsetHeight - window.innerHeight;
       return api.go(el.offsetTop + len * (0.4 + (k - 1)) / 6.8 + 2);
